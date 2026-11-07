@@ -22,6 +22,18 @@ conversations and latest activity.
 Search, paginate, and promote/demote administrators. The last administrator
 cannot be removed.
 
+#### Administrator role management
+
+- **Promote to administrator**: Select any account and promote them to
+  administrator. Administrators can access all `/v1/admin/*` routes, open the
+  dashboard, promote/demote other accounts, delete conversations and messages.
+- **Demote from administrator**: Remove administrator privileges from an
+  account. They become a regular member and lose access to admin routes.
+- **Last administrator protection**: The system prevents demoting the last
+  remaining administrator. At least one account must always have administrator
+  privileges.
+
+
 ### Conversations
 
 Search, paginate, and inspect message history. Delete conversations as an

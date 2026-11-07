@@ -49,6 +49,20 @@ For full-disk protection, encrypt the data directory at the filesystem level
 - Administrator routes require the `is_admin` flag. The last administrator
   cannot be demoted.
 
+#### Administrator role management
+
+Administrators can manage other accounts' administrator status through the
+dashboard at `/admin`:
+
+- **Promote**: Grant administrator privileges to any account. Promoted accounts
+  can access all `/v1/admin/*` routes, open the dashboard, and manage other
+  accounts/conversations/messages.
+- **Demote**: Revoke administrator privileges from any account. They become a
+  regular member and lose all administrator capabilities.
+- **Last administrator protection**: The system prevents demoting the last
+  remaining administrator. At least one account must always have administrator
+  privileges. The dashboard UI blocks this action.
+
 ## Logging
 
 Request logging records method, path, and status only. Passwords, bearer

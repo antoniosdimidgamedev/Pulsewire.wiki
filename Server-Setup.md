@@ -72,6 +72,20 @@ The first account registered on a fresh database becomes the administrator.
 Alternatively, set `PULSEWIRE_ADMIN_HANDLE` to a known handle to promote it at
 startup. The last administrator cannot be demoted.
 
+### Administrator role management
+
+Administrators can manage other accounts' administrator status through the
+dashboard at `/admin`:
+
+- **Promote**: Grant administrator privileges to any account. Promoted accounts
+  can access all `/v1/admin/*` routes, open the dashboard, and manage other
+  accounts/conversations/messages.
+- **Demote**: Revoke administrator privileges from any account. They become a
+  regular member and lose all administrator capabilities.
+- **Last administrator protection**: The system prevents demoting the last
+  remaining administrator. At least one account must always have administrator
+  privileges. The dashboard UI blocks this action.
+
 ## Production
 
 - Terminate TLS at a reverse proxy (nginx, Caddy, etc.) and use `https://`
